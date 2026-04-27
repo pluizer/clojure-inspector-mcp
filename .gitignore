@@ -1,0 +1,5 @@
+.cpcache/
+.clojure-mcp/
+.nrepl-port
+target/
+classes/

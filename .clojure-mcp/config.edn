@@ -1,2 +1,0 @@
-{:allowed-directories ["." "src" "test" "java" "dev"]
- :bash-over-nrepl true}
