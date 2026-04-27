@@ -1,0 +1,67 @@
+#+TITLE: clojure-inspector-mcp
+
+An MCP server that gives AI coding agents the ability to debug, trace, and
+profile Clojure code at runtime.
+
+The debug/trace/instrument code is ~~heavily inspired by~~ lifted from
+[[https://github.com/clojure-emacs/cider][CIDER]] (the Clojure IDE for Emacs).  This project is just a thin MCP
+wrapper around that machinery.  Same license, same credit where it's due.
+
+* Installation
+
+#+BEGIN_SRC sh
+git clone <this repo>
+cd clojure-inspector-mcp
+clojure -M:mcp-server
+#+END_SRC
+
+Requires [[https://clojure.org/guides/getting_started][Clojure CLI (clj / clojure)]] and Java 17+.
+
+* opencode config
+
+Add to =opencode.json=:
+
+#+BEGIN_SRC json
+{
+  "mcp": {
+    "clojure-inspector-mcp": {
+      "type": "local",
+      "command": ["clojure", "-M:mcp-server"],
+      "enabled": true,
+      "timeout": 60000
+    }
+  }
+}
+#+END_SRC
+
+Run from the project root (or adjust the command to point to the right
+directory).
+
+* Tools provided to the agent
+
+** Debug (~clj_debug_*~)
+
+- ~clj_debug_eval~ – evaluate code with breakpoint instrumentation
+- ~clj_debug_session_start~ / ~clj_debug_session_step~ / ~clj_debug_session_end~ – interactive stepping through a form
+- ~clj_debug_instrument~ – preview instrumented form without running it
+- ~clj_debug_trace~ – print every intermediate value (no pausing)
+- ~clj_debug_enlighten~ – visual trace tree
+- ~clj_debug_list_sessions~ – list active debug sessions
+
+** Profile (~clj_profile_*~)
+
+- ~clj_profile_profile_var~ / ~clj_profile_unprofile_var~ – wrap/unwrap a single var
+- ~clj_profile_profile_ns~ / ~clj_profile_unprofile_ns~ – wrap/unwrap an entire namespace
+- ~clj_profile_summary~ – timing stats (count, mean, min, max, median, stddev)
+- ~clj_profile_clear~ – reset collected data
+- ~clj_profile_eval~ – profile, eval, return result + stats (one-shot)
+
+** Trace (~clj_trace_*~)
+
+- ~clj_trace_trace_var~ / ~clj_trace_untrace_var~ – trace/untrace a single var
+- ~clj_trace_trace_ns~ / ~clj_trace_untrace_ns~ – trace/untrace a namespace
+- ~clj_trace_eval~ – trace + eval + capture output (one-shot)
+
+* License
+
+GPL-3.0-or-later.  See [[file:LICENSE]].

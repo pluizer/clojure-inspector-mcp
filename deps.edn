@@ -1,0 +1,11 @@
+{:deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        cider/orchard {:mvn/version "0.37.1"}
+        org.clojure/data.json {:mvn/version "2.5.0"}
+        nrepl/nrepl {:mvn/version "1.0.0"}
+        io.modelcontextprotocol.sdk/mcp {:mvn/version "0.17.2"}
+        org.slf4j/slf4j-nop {:mvn/version "2.0.16"}}
+ :paths ["src" "java"]
+ :aliases
+ {:test {:extra-paths ["test"]}
+  :nrepl {:main-opts ["-m" "nrepl.cmdline"]}
+  :mcp-server {:main-opts ["-m" "clojure-inspector-mcp.server"]}}}
